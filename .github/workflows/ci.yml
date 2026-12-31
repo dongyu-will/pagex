@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache open-source fonts
+        id: fonts-cache
+        uses: actions/cache@v4
+        with:
+          path: resources/fonts
+          key: pagex-fonts-noto-f8d15753-katex-v0.16.22-newcm-d66ac1cc
+      - name: Fetch open-source fonts
+        if: steps.fonts-cache.outputs.cache-hit != 'true'
+        run: PAGEX_RESOURCES=resources ./scripts/fetch-fonts.sh
+      - name: Ensure figs directory exists
+        run: mkdir -p resources/figs
+      - name: Install PyMuPDF
+        run: python3 -m pip install PyMuPDF==1.26.7
+      - name: Run checks
+        env:
+          PAGEX_RESOURCES: resources
+        run: ./check.sh

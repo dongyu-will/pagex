@@ -1,0 +1,39 @@
+[package]
+name = "pagex"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+description = "Lightweight Rust PDF typesetting service for structured documents, CJK text, and LaTeX math"
+repository = "https://github.com/dongyu-will/pagex"
+include = [
+    "/src/**/*.rs", "/tests/*.py", "/scripts/*.sh", "/scripts/preview/*",
+    "/docs/*.md", "/examples/*.json", "/README.md", "/README.zh-CN.md",
+    "/LICENSE-MIT", "/LICENSE-APACHE", "/check.sh",
+    "/Dockerfile", "/compose.yaml", "/.dockerignore", "/.gitignore",
+]
+
+[[bin]]
+name = "pagex"
+path = "src/main.rs"
+
+[dependencies]
+tiny_http = "0.12"
+ratex-parser = "=0.1.16"
+ratex-layout = "=0.1.16"
+ratex-types = "=0.1.16"
+krilla = "=0.8.2"
+krilla-svg = "=0.8.1"
+usvg = "0.47"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+ttf-parser = "0.25"
+rustybuzz = "0.20"
+parley = { version = "0.14.0", default-features = false, features = ["std"] }
+
+[profile.release]
+opt-level = 2
+
+[patch.crates-io]
+krilla = { path = "vendor/krilla" }

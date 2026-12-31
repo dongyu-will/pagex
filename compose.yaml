@@ -1,0 +1,24 @@
+services:
+  pagex:
+    build: .
+    init: true
+    environment:
+      PAGEX_REQUEST_WORKERS: "${PAGEX_REQUEST_WORKERS:-1}"
+      PAGEX_PAGE_COMPRESSION: "${PAGEX_PAGE_COMPRESSION:-3}"
+      PAGEX_PRERENDER_FONTS: "${PAGEX_PRERENDER_FONTS:-subset}"
+      PAGEX_PRERENDER: "${PAGEX_PRERENDER:-}"
+    ports:
+      - "127.0.0.1:${PAGEX_HOST_PORT:-8787}:8787"
+    volumes:
+      - type: bind
+        source: ${PAGEX_RESOURCES:-./resources}
+        target: /resources
+        read_only: true
+        bind:
+          create_host_path: false
+    cpus: 0.5
+    mem_limit: 256m
+    memswap_limit: 256m
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

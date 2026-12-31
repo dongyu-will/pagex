@@ -1,0 +1,63 @@
+{
+  "document": {
+    "title": "微积分导学示例",
+    "author": "pagex",
+    "description": "Structured document example with chapters, choices, solutions, and notes",
+    "density": "standard",
+    "chapter_numbering": "chinese",
+    "contents": "compact",
+    "answer_columns": 2,
+    "sections": [
+      { "start": 1, "path": ["微积分", "函数与极限", "函数求值"] },
+      { "start": 3, "path": ["微积分", "定积分", "基本公式"] }
+    ],
+    "solutions": [
+      {
+        "answer": [["text", "D"]],
+        "explanation": [
+          ["text", "将 "], ["inline", "x=2"], ["text", " 代入 "],
+          ["inline", "f(x)=x^2+1"], ["text", " 得 "], ["inline", "f(2)=5"], ["text", "。"]
+        ]
+      },
+      {
+        "answer": [["inline", "\\frac{1}{2}"]],
+        "explanation": [
+          ["text", "由重要极限 "], ["inline", "\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1"],
+          ["text", " 可知结果为 "], ["inline", "\\frac{1}{2}"], ["text", "。"]
+        ]
+      },
+      {
+        "answer": [["inline", "\\frac{1}{3}"]],
+        "explanation": [
+          ["text", "由牛顿—莱布尼茨公式："],
+          ["block", "\\int_0^1 x^2 \\, dx = \\left.\\frac{x^3}{3}\\right|_0^1 = \\frac{1}{3}"]
+        ]
+      }
+    ],
+    "notes": [
+      null,
+      [["text", "注意系数提取，也可用洛必达法则验证。"]],
+      [["text", "幂函数积分口诀：指数加一作分母。"]]
+    ]
+  },
+  "items": [
+    [
+      ["tag", "01"],
+      ["text", "已知 "], ["inline", "f(x)=x^2+1"], ["text", "，则 "], ["inline", "f(2)"], ["text", " 的值为（　）。"],
+      ["opt", "A. "], ["inline", "2"],
+      ["opt", "B. "], ["inline", "3"],
+      ["opt", "C. "], ["inline", "4"],
+      ["opt", "D. "], ["inline", "5"]
+    ],
+    [
+      ["tag", "02"],
+      ["text", "求极限："],
+      ["block", "\\lim_{x \\to 0} \\frac{\\sin x}{2x}"]
+    ],
+    [
+      ["tag", "03"],
+      ["text", "计算下列定积分。"],
+      ["block", "\\int_0^1 x^2 \\, dx"]
+    ]
+  ]
+}

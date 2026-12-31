@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pagex · PDF 预览</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app.css">
+<script defer src="/app.js"></script>
+<header>
+  <svg class="brand" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#0071e3"/><path d="M7 10q6-1 11 3 5-4 11-3v15q-6-1-11 2-5-3-11-2Zm11 3v14" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>
+  <strong>pagex</strong><i></i><h1>PDF 预览</h1>
+  <span class="grow"></span><span id="state" role="status">读取题库</span>
+  <button id="json" disabled><b data-icon="code"></b>请求 JSON</button>
+  <button id="download" class="primary" disabled><b data-icon="download"></b><span id="downloadLabel">下载 PDF</span></button>
+</header>
+<main>
+<aside>
+  <form id="form" autocomplete="off">
+    <section>
+      <div class="line"><h2>导出范围</h2><button type="button" class="link" id="resetSettings"><b data-icon="reset"></b>重置</button></div>
+      <label>题库章节<select id="chapter"><option>正在加载</option></select></label>
+      <div class="pair">
+        <label>起始题号<input id="start" type="number" min="1" value="1" required></label>
+        <label>题目数量<input id="count" type="number" min="1" value="20" required></label>
+      </div>
+      <div class="line small"><span id="range"></span><button type="button" class="link" id="all">选择全部</button></div>
+    </section>
+    <section>
+      <h2>排版设置</h2>
+      <fieldset><legend>导出内容</legend><div class="tabs" id="mode"></div></fieldset>
+      <fieldset><legend>排版密度</legend><div class="tabs" id="density"></div></fieldset>
+      <div class="line" id="contentsRow"><label for="contents">显示目录</label><input id="contents" type="checkbox"></div>
+    </section>
+    <section id="keyRow"><fieldset><legend>答案栏数</legend><div class="tabs" id="columns"></div></fieldset></section>
+  </form>
+  <footer><button id="render" form="form" disabled><b data-icon="refresh"></b>刷新样例</button></footer>
+</aside>
+<article>
+  <nav>
+    <div class="group"><button id="prev" aria-label="上一页" data-icon="prev"></button><input id="page" type="number" min="1" value="1" aria-label="当前页"><span id="pages">/ —</span><button id="next" aria-label="下一页" data-icon="next"></button></div>
+    <i></i><select id="jump" aria-label="跳转到章节"></select>
+    <span class="grow"></span>
+    <div class="group"><button id="minus" aria-label="缩小" data-icon="minus"></button><button id="zoom" title="恢复原始比例">100%</button><button id="plus" aria-label="放大" data-icon="plus"></button></div>
+    <i></i><button id="fit" aria-label="适合整页" title="适合整页" data-icon="fit"></button>
+  </nav>
+  <div id="stage">
+    <div id="paper" hidden><img id="sheet" alt="PDF 页面预览"><div id="links"></div></div>
+    <div id="message" role="alert" hidden></div>
+  </div>
+  <div id="info"><b data-icon="file"></b><span id="stats">等待生成</span><span class="grow"></span><span>A4 · 210 × 297 mm</span></div>
+</article>
+</main>
+<dialog id="dialog">
+  <div class="line"><h2>请求 JSON</h2><button id="close" data-icon="close" aria-label="关闭"></button></div>
+  <textarea id="payload" spellcheck="false" aria-label="渲染请求"></textarea>
+  <div class="line"><span id="error"></span><button id="copy">复制</button><button id="send" class="primary">调试此请求</button></div>
+</dialog>
+</html>
